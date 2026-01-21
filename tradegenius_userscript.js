@@ -20,13 +20,10 @@
         // 延迟设置（毫秒）
         waitAfterChoose: 1500,
         waitAfterTokenSelect: 2000,
-        waitAfterSearch: 2000,
-        waitAfterP3: 1500,
         waitAfterMax: 1000,
         waitBeforeConfirm: 5000,        // 点击 Confirm 前的缓冲等待
         waitAfterConfirm: 3000,
         waitAfterClose: 1500,
-        waitBetweenRounds: 8000,
 
         // 交易成功后的随机等待（毫秒）
         waitAfterTradeMin: 8000,
@@ -42,9 +39,6 @@
 
         // 按钮加载超时设置（毫秒）
         buttonLoadingTimeout: 30000, // 30秒
-
-        // 调试
-        debug: true
     };
 
     // ==================== 全局变量 ====================
@@ -258,7 +252,7 @@
         log(`查找 ${targetToken} 代币...`, 'info');
 
         // 使用正确的选择器：.cursor-pointer
-        const rows = document.querySelectorAll('[role="dialog"] div[class*="w-full"][class*="px-4"]:not([class*="gap"])')
+        const rows = document.querySelectorAll('[role="dialog"] div[class*="w-full"][class*="px-4"]:not([class*="gap"])');
         let targetRow = null;
 
         log(`找到 ${rows.length} 个可点击的元素`, 'info');
@@ -421,7 +415,6 @@
                         confirmBtn.click();
                         log(`✓ 点击 Confirm (第 ${i + 1} 次)`, 'success');
                         confirmClicked = true;
-                        stats.successfulSwaps++;
                         break;
                     }
 
